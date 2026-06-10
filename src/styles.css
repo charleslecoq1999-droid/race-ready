@@ -1,0 +1,186 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-elevated: var(--elevated);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-race-a: var(--race-a);
+  --color-race-b: var(--race-b);
+  --color-race-c: var(--race-c);
+
+  --color-info: var(--info);
+  --color-warning: var(--warning);
+  --color-purple: var(--purple);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  /* Surfaces */
+  --background: #08090e;
+  --foreground: #f0f2ff;
+  --card: #0f1117;
+  --card-foreground: #f0f2ff;
+  --popover: #0f1117;
+  --popover-foreground: #f0f2ff;
+  --elevated: #161822;
+
+  /* Text */
+  --text-secondary: #8b92b8;
+  --text-muted: #4a5070;
+
+  /* Accent */
+  --primary: #22c55e;
+  --primary-foreground: #000000;
+  --info: #3b82f6;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --purple: #a855f7;
+
+  /* Neutral controls */
+  --secondary: #161822;
+  --secondary-foreground: #f0f2ff;
+  --muted: #161822;
+  --muted-foreground: #8b92b8;
+  --accent: #1e2133;
+  --accent-foreground: #f0f2ff;
+
+  --border: #1e2133;
+  --input: #252840;
+  --ring: #22c55e;
+
+  /* Race priority colors */
+  --race-a: #ef4444;
+  --race-b: #f59e0b;
+  --race-c: #3b82f6;
+
+  /* Sidebar */
+  --sidebar: #0b0c12;
+  --sidebar-foreground: #f0f2ff;
+  --sidebar-border: #1e2133;
+  --sidebar-accent: #161822;
+  --sidebar-accent-foreground: #f0f2ff;
+
+  --radius: 14px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+
+  h1 { font-weight: 800; font-size: 2.5rem; line-height: 1.1; }
+  h2 { font-weight: 700; font-size: 1.75rem; line-height: 1.2; }
+  h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+
+  ::placeholder { color: var(--text-muted); }
+}
+
+/* Subtle grid backdrop used by landing hero */
+@utility grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
+}
+
+@utility card-elev {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+@utility card-hover {
+  &:hover {
+    border-color: rgba(34, 197, 94, 0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 0 1px rgba(34,197,94,0.15);
+  }
+}
+
+@utility label-eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@utility float-soft {
+  animation: float-soft 3s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+@utility pulse-a {
+  animation: pulse-glow 2s ease-out infinite;
+}
